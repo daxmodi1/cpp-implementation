@@ -1,0 +1,55 @@
+#include<iostream>
+using namespace std;
+
+class vector {
+    public: 
+        // we can also use the member initializer list for this
+
+        vector() : x(1.0f), y(1.0f), z(1.0f) {
+            // x = 0.0f;
+            // y = 0.0f;
+            // z = 0.0f;
+        }
+
+        vector operator+(const vector& v) const {
+            vector vn;
+            vn.x = x + v.x;
+            vn.y = y + v.y;
+            vn.z = z + v.z;
+            return vn;
+        }
+        float x, y, z;
+
+        
+        vector operator++() {
+            x++; y++; z++;
+            return *this;
+        }
+
+        bool operator==(const vector& r) const {
+            return x == r.x && y == r.y && z == r.z;
+        }   
+};
+
+// must be implemented outside the class
+ostream& operator<<(ostream& os, const vector& obj) {
+
+    os << obj.x << ", " << obj.y << ", " << obj.z << endl;
+    return os;
+}
+
+
+
+int main()
+{
+    vector a, b; 
+    a.x = 1;
+    a.y = 2;
+    a.z = 3;
+    cout << (a == b) << endl;
+    vector res = a + b;
+    ++res;
+    cout << res;
+    return 0;
+}
+

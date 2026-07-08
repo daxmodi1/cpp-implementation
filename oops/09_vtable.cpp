@@ -1,0 +1,49 @@
+// virtual Table (vtable) -> supports dynamic dispatcp
+#include<iostream>
+using namespace std;    
+class Base {
+public:
+    Base() {
+        cout << "Base constructor" << endl;
+    }
+    virtual ~Base() { // Make the destructor virtual to ensure proper cleanup of derived class objects
+        cout << "Base destructor" << endl;
+    }
+    virtual void memberFunc() {
+        cout << "Base: MemberFunc" << endl;
+    }
+};
+
+class Derived : public Base {
+public:
+    Derived() {
+        cout << "Derived constructor" << endl;
+    }
+    ~Derived() {
+        cout << "Derived destructor" << endl;
+    }
+    void memberFunc() override { // Override the virtual function (it is optional to use 'override' keyword)
+        cout << "Derived: MemberFunc" << endl;
+    }
+};
+
+int main()
+{
+    // create a Base* pointer that can point to both Base and Derived objects i.e
+    // anything that 'is-a'
+    // we also have a vtbl that is created for the instance of this object
+    Base* b = new Derived();
+    // when we call a member function, the vtbl points to the correct function 
+    b->memberFunc();
+     
+    delete b;
+    return 0;
+}
+/*
+In C++, runtime polymorphism is realized using virtual functions. But have you ever wondered how virtual functions work behind the scenes? The C++ language uses Vtable and Vptr to manage virtual functions.
+
+vTable
+The vTable, or Virtual Table, is a table of function pointers that is created by the compiler to support dynamic polymorphism. Whenever a class contains a virtual function, the compiler creates a Vtable for that class. Each object of the class is then provided with a hidden pointer to this table, known as Vptr.
+
+The Vtable has one entry for each virtual function accessible by the class. These entries are pointers to the most derived function that the current object should call.
+*/
