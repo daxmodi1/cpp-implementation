@@ -137,4 +137,7 @@ int main() {
     std::sort(v.begin(), v.end());
     std::cout << v << std::endl;
     std::cout << v.size() << std::endl;
+    
+    int i{};
+    std::cout << i << std::endl;
 }
