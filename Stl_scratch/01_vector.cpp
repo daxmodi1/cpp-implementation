@@ -29,6 +29,27 @@ class Vector {
                 arr[i] = other.arr[i];
             }
         }
+        
+        Vector(const Vector&& other) noexcept : m_size(other.size()), m_capacity(other.capacity), arr(other.arr){
+            other.arr = nullptr;
+            other.size = 0;
+            other.capacity = 0;
+        }
+
+        Vector& operator = (const Vector&& other) {
+            if(this == &other) return *this;
+
+            delete[] arr;
+            arr = other.arr;
+            m_size = other.size;
+            m_capacity = other.capacity;
+
+
+            other.arr = nullptr;
+            other.size = 0;
+            other.capacity = 0;
+            return *this; 
+        }
 
         Vector& operator = (const Vector& other) {
             if(this == &other) {
@@ -63,10 +84,10 @@ class Vector {
         }
 
 
-        long long size() {
+        long long size() const {
             return m_size;
         }
-        long long capacity() {
+        long long capacity() const {
             return m_capacity;
         }
 
