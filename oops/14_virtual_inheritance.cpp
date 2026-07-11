@@ -28,6 +28,7 @@ int main()
     cout << player.x << endl;
     cout << player.y << endl;
     cout << player.Warrior::power << endl; // to access power member of Warrior
+    cout << player.Goblin::power << endl;
     // now here power cannot be resolved becuase it is getting inherited from both Warrior and Goblin, so we need to specify which base class's power member we want to access
     return 0;
 }
