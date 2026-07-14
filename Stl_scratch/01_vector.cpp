@@ -154,6 +154,8 @@ class Vector {
 
 int main() {
     Vector<int> v = {1,2,3,45, 0};
+
+    v[0] = 3;
     std::cout << v << std::endl;
     std::sort(v.begin(), v.end());
     std::cout << v << std::endl;

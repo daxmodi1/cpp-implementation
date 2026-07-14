@@ -1,32 +1,19 @@
-#include<iostream>
+#include<bits/stdc++.h>
 using namespace std;
 
 // Time Complexity : O(nlogn) avg and best case
 // O(n^2) worst case
 int Partition(int arr[], int s, int e) {
-    int Pivot = arr[s];
-    int cnt = 0;
-    for(int i=s+1; i<=e; i++) {
-        if(arr[i] <= Pivot) cnt++;
-    }
+    int Pivot = arr[e];
 
-    int PivotIndex = s + cnt;
-    swap(arr[PivotIndex],arr[s]);
-    int i=s, j=e;
-    while(i<PivotIndex && j>PivotIndex) {
-        while(arr[i] <= Pivot) {
-            i++;
-        }
-
-        while(arr[j] > Pivot) {
-            j--;
-        }
-
-        if(i<PivotIndex && j>PivotIndex) {
-            swap(arr[i++], arr[j--]);
+    int i = s-1;
+    for(int j=s; j<e; j++) {
+        if(arr[j] < Pivot){
+           swap(arr[++i], arr[j]);
         }
     }
-    return PivotIndex;
+    swap(arr[++i],arr[e]);
+    return i;
 }
 
 void QuickSort(int arr[], int s, int e){

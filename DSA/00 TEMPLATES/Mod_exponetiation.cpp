@@ -9,7 +9,7 @@ ll modPow(ll base, ll exp, ll mod) {
         if (exp % 2 == 1)
             res = res * base % mod;
         base = base * base % mod;
-        exp >>= 1;
+        exp /= 2;
     }
     return res;
 }

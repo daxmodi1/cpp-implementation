@@ -4,24 +4,22 @@ using namespace std;
 
 class A {
   public:
-    int a;
-    A(int val) : a(val) {}
-};
+  static inline int a = 0;
 
-class B : public A {
-  int b;
+  A() {
+    a++;
+    cout << a << endl;
+  }
 
-  public:
-    B(int val1, int val2) : A(val1), b(val2) {}
+  ~A() {
+    a--;
+    cout << a << endl;
+  }
 };
 
 int main() {
+  A{};
+  A{};
+  A{};
   
-  try {
-    int p = 4, q = 0;
-    if(q == 0) throw runtime_error("exeception!!!");
-  } catch(exception &e) { 
-    cerr << e.what() << endl;
-  }
-
 }
