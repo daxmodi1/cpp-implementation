@@ -6,22 +6,22 @@
 
 #include <iostream>
 #include <algorithm>
+#include <vector>
 using namespace std;
 
 // Time complexity: O(n^2)
-void SelectionSort(int arr[], int n){
-    for(int i=0; i<n-1; i++) {
-        int minIndex = min_element(arr + i, arr + n) - arr; 
-        swap(arr[i],arr[minIndex]);
+void SelectionSort(vector<int>& arr){
+    for (size_t i = 0; i + 1 < arr.size(); i++) {
+        auto minIt = min_element(arr.begin() + i, arr.end());
+        swap(arr[i], *minIt);
     }
 }
 int main()
 {
-    int arr[8] = {46, 45, 2, 34, 23, 87, 68, 7};
-    int n=8;
-    SelectionSort(arr,n);
-    for(int i=0; i<n; i++) {
-        cout<<arr[i]<<" ";
+    vector<int> arr = {46, 45, 2, 34, 23, 87, 68, 7};
+    SelectionSort(arr);
+    for (int value : arr) {
+        cout << value << " ";
     }
     return 0;
 }

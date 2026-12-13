@@ -4,38 +4,29 @@
  * @brief Data-structure and algorithm practice example for merge sort.
  */
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
-void MergeSortedArray(int arr[], int s, int e) {
+void MergeSortedArray(vector<int>& arr, int s, int e) {
     int mid = (s + e) / 2;
-    int l1 = mid - s + 1;
-    int l2 = e - mid;
-    
-    int L[l1 + 1], R[l2 + 1];
-    for (int i = 0; i < l1; i++) {
-        L[i] = arr[s + i];
-    }
-    for (int i = 0; i < l2; i++) {
-        R[i] = arr[mid + 1 + i];
-    }
+    vector<int> left(arr.begin() + s, arr.begin() + mid + 1);
+    vector<int> right(arr.begin() + mid + 1, arr.begin() + e + 1);
 
-    L[l1] = INT_MAX;
-    R[l2] = INT_MAX;
-
-    int i = 0, j = 0;
+    size_t i = 0, j = 0;
     for (int k = s; k <= e; k++) {
-        if (L[i] <= R[j]) {
-            arr[k] = L[i];
+        if (j == right.size() ||
+            (i < left.size() && left[i] <= right[j])) {
+            arr[k] = left[i];
             i++;
         } else {
-            arr[k] = R[j];
+            arr[k] = right[j];
             j++;
         }
     }
 }
 
-void MergeSort(int arr[], int s, int e) {
+void MergeSort(vector<int>& arr, int s, int e) {
     if (s >= e) return;
 
     int mid = (s + e) / 2;
@@ -47,20 +38,20 @@ void MergeSort(int arr[], int s, int e) {
 }
 
 int main() {
-    int arr[] = {12, 11, 13, 5, 6, 7};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    vector<int> arr = {12, 11, 13, 5, 6, 7};
+    int n = arr.size();
 
     cout << "Given array: \n";
-    for (int i = 0; i < n; i++) {
-        cout << arr[i] << " ";
+    for (int value : arr) {
+        cout << value << " ";
     }
     cout << endl;
 
     MergeSort(arr, 0, n - 1);
 
     cout << "\nSorted array: \n";
-    for (int i = 0; i < n; i++) {
-        cout << arr[i] << " ";
+    for (int value : arr) {
+        cout << value << " ";
     }
     cout << endl;
 

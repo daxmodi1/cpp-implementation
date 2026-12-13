@@ -4,12 +4,13 @@
  * @brief Data-structure and algorithm practice example for quick sort.
  */
 
-#include<bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // Time Complexity : O(nlogn) avg and best case
 // O(n^2) worst case
-int Partition(int arr[], int s, int e) {
+int Partition(vector<int>& arr, int s, int e) {
     int Pivot = arr[e];
 
     int i = s-1;
@@ -22,7 +23,7 @@ int Partition(int arr[], int s, int e) {
     return i;
 }
 
-void QuickSort(int arr[], int s, int e){
+void QuickSort(vector<int>& arr, int s, int e){
     if(s>=e) return;
 
     int p = Partition(arr, s, e);
@@ -32,10 +33,10 @@ void QuickSort(int arr[], int s, int e){
 }
 
 int main() {
-    int arr[8] = {46, 45, 2, 34, 23, 87, 68, 7};
-    int n=8;
+    vector<int> arr = {46, 45, 2, 34, 23, 87, 68, 7};
+    int n = arr.size();
     QuickSort(arr, 0, n-1);
-    for(int i=0; i<n; i++) {
-        cout<<arr[i]<<" ";
+    for (int value : arr) {
+        cout << value << " ";
     }
 }

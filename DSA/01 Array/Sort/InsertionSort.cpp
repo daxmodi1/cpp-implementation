@@ -4,33 +4,33 @@
  * @brief Data-structure and algorithm practice example for insertion sort.
  */
 
-#include<iostream>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // Time complexity: O(n^2)
-void InsertionSort(int arr[], int n)
+void InsertionSort(vector<int>& arr)
 {
-    for (int i = 1; i < n; i++)
+    for (size_t i = 1; i < arr.size(); i++)
     {
         int key = arr[i];
-        int j = i - 1;
-        while (j >= 0 && arr[j] > key)
+        size_t j = i;
+        while (j > 0 && arr[j - 1] > key)
         {
-            arr[j + 1] = arr[j];
+            arr[j] = arr[j - 1];
             j--;
         }
-        arr[j + 1] = key;
+        arr[j] = key;
     }
 }
 // 45 2 34 32 23 87 68 7
 int main()
 {
-    int arr[8] = {46, 45, 2, 34, 23, 87, 68, 7};
-    int n = 8;
-    InsertionSort(arr, n);
-    for (int i = 0; i < n; i++)
+    vector<int> arr = {46, 45, 2, 34, 23, 87, 68, 7};
+    InsertionSort(arr);
+    for (int value : arr)
     {
-        cout<<arr[i]<<" ";
+        cout << value << " ";
     }
     return 0;
 }
