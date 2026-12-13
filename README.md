@@ -53,3 +53,28 @@ doxygen Doxyfile
 
 Generated files go to `.doxygen/`, which is ignored by Git. The Doxygen
 configuration defines the custom `@owner` tag used in the C++ file headers.
+
+## Commit messages
+
+Commit messages are checked by the repository's `commit-msg` hook. Enable it
+once per clone with:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Use an allowed topic (`build`, `chore`, `ci`, `docs`, `examples`, `fix`,
+`merge`, `refactor`, `revert`, `style`, or `test`) and this format:
+
+```text
+docs : Describe the change
+
+Explain what changed and why.
+```
+
+Every line must be at most 70 characters and contain no trailing whitespace.
+The hook rejects unknown topics, malformed subjects, missing information, and
+lines that violate these rules. For AI-assisted changes, add a final
+`Assisted-by: <AI-name>` trailer by default. The trailer is optional and may be
+omitted or removed at the user's request; the hook validates it if present but
+does not require or detect AI assistance.

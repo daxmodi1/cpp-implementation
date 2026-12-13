@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+import re
+import sys
+from pathlib import Path
+
+
+ALLOWED_TOPICS = {
+    "build",
+    "chore",
+    "ci",
+    "docs",
+    "examples",
+    "fix",
+    "merge",
+    "refactor",
+    "revert",
+    "style",
+    "test",
+}
+MAX_LINE_LENGTH = 70
+SUBJECT_PATTERN = re.compile(r"^([a-z][a-z0-9_-]*) : (\S(?:.*\S)?)$")
+ASSISTED_BY_PATTERN = re.compile(r"^Assisted-by: (\S(?:.*\S)?)$")
+
+
+def fail(message: str) -> None:
+    print(f"commit-msg: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+message = Path(sys.argv[1]).read_text(encoding="utf-8")
+lines = message.splitlines()
+
+for number, line in enumerate(lines, start=1):
+    if len(line) > MAX_LINE_LENGTH:
+        fail(
+            f"line {number} is {len(line)} characters; "
+            f"maximum is {MAX_LINE_LENGTH}"
+        )
+    if line.rstrip() != line:
+        fail(f"line {number} has trailing whitespace")
+
+if not lines:
+    fail("message is empty")
+
+subject_match = SUBJECT_PATTERN.fullmatch(lines[0])
+if not subject_match:
+    fail("subject must use '<topic> : <heading>' with a non-empty heading")
+
+topic = subject_match.group(1)
+if topic not in ALLOWED_TOPICS:
+    allowed = ", ".join(sorted(ALLOWED_TOPICS))
+    fail(f"topic '{topic}' is not allowed; choose from: {allowed}")
+
+if len(lines) < 3 or lines[1] != "" or not any(line.strip() for line in lines[2:]):
+    fail("add a blank line after the subject and a non-empty information body")
+
+assisted_by_lines = [
+    index for index, line in enumerate(lines) if line.startswith("Assisted-by")
+]
+if len(assisted_by_lines) > 1:
+    fail("include at most one Assisted-by trailer")
+
+if assisted_by_lines:
+    index = assisted_by_lines[0]
+    if not ASSISTED_BY_PATTERN.fullmatch(lines[index]):
+        fail("trailer must use 'Assisted-by: <AI-name>'")
+    last_nonempty_line = max(
+        line_index for line_index, line in enumerate(lines) if line.strip()
+    )
+    if index != last_nonempty_line:
+        fail("place the Assisted-by trailer at the end of the message")
