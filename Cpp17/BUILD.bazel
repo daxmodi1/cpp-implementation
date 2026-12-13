@@ -1,0 +1,8 @@
+load("@rules_cc//cc:defs.bzl", "cc_test")
+
+cc_test(
+	name = "removed",
+	srcs = ["01_removed_test.cpp"],
+	copts = ["-std=c++17", "-D_GLIBCXX_USE_DEPRECATED=1"],
+	deps = ["@googletest//:gtest_main"],
+)

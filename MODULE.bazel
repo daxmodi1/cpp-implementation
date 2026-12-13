@@ -1,3 +1,4 @@
 module(name = "cpp_implementation")
 
 bazel_dep(name = "rules_cc", version = "0.2.30")
+bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
