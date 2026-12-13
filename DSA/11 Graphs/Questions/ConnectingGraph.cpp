@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for connecting graph.
+ */
+
 #include <bits/stdc++.h>
 using namespace std;
 

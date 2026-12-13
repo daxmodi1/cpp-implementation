@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ language example covering lamda.
+ */
+
 #include<iostream>
 #include<vector>
 #include<algorithm>

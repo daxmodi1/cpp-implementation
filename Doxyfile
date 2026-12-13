@@ -1,0 +1,10 @@
+PROJECT_NAME = "C++ Practice Repository"
+OUTPUT_DIRECTORY = .doxygen
+INPUT = .
+FILE_PATTERNS = *.cpp *.hpp *.h
+RECURSIVE = YES
+EXCLUDE = .git .doxygen bazel-bin bazel-out bazel-testlogs bazel-cpp-implementation
+ALIASES += owner="Owner: \1"
+EXTRACT_ALL = YES
+GENERATE_HTML = YES
+GENERATE_LATEX = NO

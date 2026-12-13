@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ concurrency example for try lock.
+ */
+
 #include <iostream>
 #include <chrono>
 #include <thread>

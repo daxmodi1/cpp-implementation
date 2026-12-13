@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Recursive 0/1 knapsack implementation with memoization.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

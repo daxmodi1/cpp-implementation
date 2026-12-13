@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ concurrency example for jthread.
+ */
+
 // jthread -> c++20 features use auto-joining
 #include<iostream>
 #include<thread>

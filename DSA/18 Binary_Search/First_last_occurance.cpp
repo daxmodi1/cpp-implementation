@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for first last occurrence.
+ */
+
 #include<iostream>
 using namespace std;
 // Find the first and last ocurance place of an element with index

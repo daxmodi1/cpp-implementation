@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Reusable depth-first search algorithm template.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

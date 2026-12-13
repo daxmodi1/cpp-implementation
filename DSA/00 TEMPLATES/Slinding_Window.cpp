@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Reusable sliding-window algorithm template.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

@@ -42,3 +42,14 @@ With a C++17 compiler such as GCC, compile a source file directly:
 g++ -std=c++17 path/to/example.cpp -o /tmp/example
 /tmp/example
 ```
+
+## Generate Doxygen documentation
+
+Install Doxygen, then generate the HTML documentation from the repository root:
+
+```sh
+doxygen Doxyfile
+```
+
+Generated files go to `.doxygen/`, which is ignored by Git. The Doxygen
+configuration defines the custom `@owner` tag used in the C++ file headers.

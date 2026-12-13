@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Generic-programming example for class template argument deduction.
+ */
+
 #include<iostream>
 #include<vector>
 using namespace std;

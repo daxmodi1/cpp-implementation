@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for m in cost for tickets.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

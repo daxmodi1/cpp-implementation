@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ concurrency example for cv unique lock.
+ */
+
 #include<iostream>
 #include<thread>
 #include<mutex>

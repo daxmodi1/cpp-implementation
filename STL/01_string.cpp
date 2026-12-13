@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ standard-library example for string.
+ */
+
 #include<iostream>
 #include<string>
 using namespace std;

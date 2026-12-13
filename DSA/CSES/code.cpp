@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Standalone solution for a CSES practice problem.
+ */
+
 #include <bits/stdc++.h>
 using namespace std;
 #define  endl "\n"

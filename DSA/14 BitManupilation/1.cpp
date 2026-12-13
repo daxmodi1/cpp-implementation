@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Demonstrates bit tests, bit updates, shifts, and bit counting.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

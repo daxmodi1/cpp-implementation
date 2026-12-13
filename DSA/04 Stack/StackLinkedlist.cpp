@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for stack linkedlist.
+ */
+
 #include<stdio.h>
 #include<stdlib.h>
 #include<iostream>

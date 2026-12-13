@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for graph.
+ */
+
 // graph is the collections of the nodes and the edges
 // degree of a node => no of connected 
 

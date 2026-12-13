@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Object-oriented C++ example for value initialization.
+ */
+
 #include<iostream>
 using namespace std;
 

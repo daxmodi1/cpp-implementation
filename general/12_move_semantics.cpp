@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ language example covering move semantics.
+ */
+
 #include<iostream>
 using namespace std;
 // std::move is used to indicate that an object t may be "moved from", i.e. allowing the efficient transfer of resources from t to another object.

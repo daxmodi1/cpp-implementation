@@ -1,4 +1,10 @@
 /**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for partition list.
+ */
+
+/**
  * Definition for singly-linked list.
  * struct ListNode {
  *     int val;

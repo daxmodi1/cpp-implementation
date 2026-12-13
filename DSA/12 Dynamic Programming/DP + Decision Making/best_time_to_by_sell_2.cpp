@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for best time to by sell 2.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

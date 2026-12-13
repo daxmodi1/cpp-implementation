@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ standard-library practice example for deque.
+ */
+
 #include<iostream>
 #include<deque>
 using namespace std;

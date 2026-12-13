@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ language example covering weak ptr.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 class A {

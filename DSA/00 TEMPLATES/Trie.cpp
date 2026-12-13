@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Reusable trie data-structure template.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

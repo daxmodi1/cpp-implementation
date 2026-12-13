@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for maximum height of stacking cuboid.
+ */
+
 // This question is solved by the logic of the longest increasing subsequence
 #include<bits/stdc++.h>
 using namespace std;

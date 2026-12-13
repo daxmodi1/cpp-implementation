@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Demonstrates struct member sizes, alignment, and padding.
+ */
+
 #include<iostream>
 using namespace std;
 

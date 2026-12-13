@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for pizza with 3 n slices.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ standard-library example for array.
+ */
+
 #include<iostream>
 #include<array>
 

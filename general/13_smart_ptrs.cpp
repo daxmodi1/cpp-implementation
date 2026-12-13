@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ language example covering smart ptrs.
+ */
+
 #include<bits/stdc++.h>
 #include<memory>
 using namespace std;

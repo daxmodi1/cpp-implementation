@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Scratch example for vector in the C++ standard library.
+ */
+
 #include<iostream>
 #include<initializer_list>
 #include<cassert>

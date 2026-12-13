@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Compares values with a two-parameter function template.
+ */
+
 #include<iostream>
 using namespace std;
 

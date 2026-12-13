@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for binary tree.
+ */
+
 /*
     comman tree definations
     1) Sibling: Children of the same parent node are called siblings.

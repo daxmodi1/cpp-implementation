@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Scratch example for string in the C++ standard library.
+ */
+
 #include<iostream>
 
 

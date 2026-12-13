@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Minimum-subarray removal solution for a divisible-sum problem.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

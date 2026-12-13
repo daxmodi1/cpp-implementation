@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ language example covering funtion ptr.
+ */
+
 #include<iostream>
 #include<functional>
 using namespace std;

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for detect cycle in directedgraph.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

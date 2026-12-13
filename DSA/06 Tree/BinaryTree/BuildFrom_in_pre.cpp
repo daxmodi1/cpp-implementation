@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for build from in pre.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 class TreeNode {

@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief C++ language example covering unique adv.
+ */
+
 #include<iostream>
 #include<memory>
 using namespace std;

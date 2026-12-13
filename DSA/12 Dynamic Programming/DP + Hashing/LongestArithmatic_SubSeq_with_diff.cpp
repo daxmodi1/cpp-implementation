@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Data-structure and algorithm practice example for longest arithmatic sub seq with diff.
+ */
+
 #include<bits/stdc++.h>
 using namespace std;
 

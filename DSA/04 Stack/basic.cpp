@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Introductory stack practice example.
+ */
+
 #include<iostream>
 #include<stack>
 using namespace std;

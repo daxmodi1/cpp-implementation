@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @owner Daxil Modi (daxmodi821@gmail.com)
+ * @brief Reusable binary-search-on-answer algorithm template.
+ */
+
 #include <bits/stdc++.h>
 using namespace std;
 bool isValid(int m, const vector<int>& data) {
