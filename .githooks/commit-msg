@@ -28,7 +28,7 @@ def fail(message: str) -> None:
 
 
 message = Path(sys.argv[1]).read_text(encoding="utf-8")
-lines = message.splitlines()
+lines = [line for line in message.splitlines() if not line.startswith("#")]
 
 for number, line in enumerate(lines, start=1):
     if len(line) > MAX_LINE_LENGTH:
