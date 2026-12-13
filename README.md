@@ -1,0 +1,44 @@
+# C++ Practice Repository
+
+A collection of C++ examples and exercises covering data structures,
+algorithms, the standard library, language features, and concurrency. Most
+source files are independent practice programs rather than parts of one
+application.
+
+## Repository layout
+
+- `DSA/` — data structures, algorithms, problem solutions, and CSES exercises
+- `STL/` and `Stl_scratch/` — standard library examples and experiments
+- `general/` — core C++ language and programming examples
+- `generics/` — templates and generic programming
+- `oops/` — object-oriented programming examples
+- `concurrncy/` — threads, synchronization, and asynchronous programming
+- `file_system/` — filesystem examples
+- `test.cpp` — the root example currently configured as a Bazel target
+
+## Build with Bazel
+
+The root Bazel configuration pins Bazel 9.3.3 in `.bazelversion`. Using
+[Bazelisk](https://github.com/bazelbuild/bazelisk) as the `bazel` command
+automatically selects that version.
+
+From the repository root:
+
+```sh
+bazel build //:test
+bazel run //:test
+```
+
+The current Bazel target builds only `test.cpp`; the other examples are not
+included in a single build because they are independent programs and may have
+their own `main` functions. To add an example to Bazel, declare a separate
+`cc_binary` target in `BUILD.bazel`.
+
+## Compile an individual example
+
+With a C++17 compiler such as GCC, compile a source file directly:
+
+```sh
+g++ -std=c++17 path/to/example.cpp -o /tmp/example
+/tmp/example
+```
