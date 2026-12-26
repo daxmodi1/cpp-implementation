@@ -1,0 +1,8 @@
+{
+  "bazel.languageSupport.enable": true,
+  "bazel.lsp.command": "starpls",
+  "bazel.lsp.args": [
+    "server",
+    "--experimental_enable_label_completions"
+  ]
+}
