@@ -1,0 +1,3 @@
+[submodule "projects/Http-Server"]
+	path = projects/Http-Server
+	url = https://github.com/daxmodi1/Http-Server.git
