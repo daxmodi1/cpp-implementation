@@ -1,3 +1,4 @@
 .exe
 /bazel-*
 /.doxygen/
+/build/

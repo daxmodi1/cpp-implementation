@@ -5,43 +5,54 @@ algorithms, the standard library, language features, and concurrency. Most
 source files are independent practice programs rather than parts of one
 application.
 
-## Repository layout
+## Build on Linux
 
-- `DSA/` — data structures, algorithms, problem solutions, and CSES exercises
-- `STL/` and `Stl_scratch/` — standard library examples and experiments
-- `general/` — core C++ language and programming examples
-- `generics/` — templates and generic programming
-- `oops/` — object-oriented programming examples
-- `concurrncy/` — threads, synchronization, and asynchronous programming
-- `file_system/` — filesystem examples
-- `test.cpp` — the root example currently configured as a Bazel target
+Install GCC (`gcc` and `g++`) or Clang (`clang` and `clang++`) with
+C++20 support and libstdc++. For Bazel tests, install
+[Bazelisk](https://github.com/bazelbuild/bazelisk) as `bazel` on your PATH.
+Bazelisk reads the Bazel version from `.bazelversion`.
 
-## Build with Bazel
+### Compile a standalone example
 
-The root Bazel configuration pins Bazel 9.3.3 in `.bazelversion`. Using
-[Bazelisk](https://github.com/bazelbuild/bazelisk) as the `bazel` command
-automatically selects that version.
-
-From the repository root:
+Most examples have their own `main`. From the repository root, run
+the following commands, substituting `g++` for `clang++` if using GCC.
 
 ```sh
-bazel build //:test
-bazel run //:test
+mkdir -p build
+clang++ -std=c++20 -g Language/01_version.cpp -o build/01_version
+./build/01_version
 ```
 
-The current Bazel target builds only `test.cpp`; the other examples are not
-included in a single build because they are independent programs and may have
-their own `main` functions. To add an example to Bazel, declare a separate
-`cc_binary` target in `BUILD.bazel`.
+### Run the Bazel tests
 
-## Compile an individual example
-
-With a C++17 compiler such as GCC, compile a source file directly:
+Choose the command for your installed compiler.
 
 ```sh
-g++ -std=c++17 path/to/example.cpp -o /tmp/example
-/tmp/example
+bazel test --config=clang //...
+bazel test --config=gcc //...
 ```
+
+The same flags work with `bazel build`. Omitting `--config` leaves compiler
+selection to Bazel's local toolchain detection. The workspace defaults
+to C++20. Bazel only builds declared targets.
+The current test, `//Cpp17:removed`, uses C++17 and enables libstdc++
+compatibility support to demonstrate `std::auto_ptr`, removed in C++17.
+
+### VS Code
+
+Open the repository root. **Ctrl+Shift+B** builds the active standalone
+file with Clang into `build/`. For GCC, use **Tasks: Run Task** and choose
+**GCC: build active C++ file**. Both tasks write to the same output path.
+
+Use **Tasks: Run Test Task** to select a Bazel test task for either
+compiler. Running Bazel makes the GoogleTest headers available to the
+Microsoft C/C++ extension. Select **Clang** or **GCC** in the C/C++
+status bar to configure IntelliSense independently of the build tasks.
+
+For code completion, choose either Microsoft C/C++ or clangd. If using
+both extensions, disable Microsoft IntelliSense in your user settings
+to avoid duplicate diagnostics. The workspace provides C++20 defaults
+for both language services.
 
 ## Generate Doxygen documentation
 

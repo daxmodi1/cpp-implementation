@@ -1,17 +1,22 @@
 {
   "configurations": [
     {
-      "name": "Linux",
+      "name": "Clang",
       "includePath": [
-        "${workspaceFolder}/**",
-        "${workspaceFolder}/bazel-cpp-implementation/external/googletest+/googletest/include"
+        "${workspaceFolder}",
+        "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/googletest+/googletest/include"
       ],
-      "defines": [
-        "_GLIBCXX_USE_DEPRECATED=1"
+      "compilerPath": "clang++",
+      "cppStandard": "c++20"
+    },
+    {
+      "name": "GCC",
+      "includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/googletest+/googletest/include"
       ],
-      "compilerPath": "/usr/bin/g++",
-      "cppStandard": "c++17",
-      "intelliSenseMode": "linux-gcc-x64"
+      "compilerPath": "g++",
+      "cppStandard": "c++20"
     }
   ],
   "version": 4

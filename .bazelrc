@@ -1,0 +1,4 @@
+build --cxxopt=-std=c++20
+
+build:clang --repo_env=CC=clang
+build:gcc --repo_env=CC=gcc
