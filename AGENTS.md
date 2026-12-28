@@ -17,3 +17,9 @@ Assisted-by: claude-opus-5.5
 Do not guess a model name. If the exact model is unavailable, use the AI
 product or tool name. The trailer is optional; omit or remove it if the user
 asks. Do not add it to commits without AI assistance.
+
+Use only `Assisted-by` for AI attribution. Never add a `Co-authored-by`
+trailer for an AI tool or model. Preserve human co-author credits.
+Place `Assisted-by` last among the trailers you add. Let the hook append
+`Change-Id` on new commits. On amend, preserve the existing `Change-Id`
+as the final trailer and place `Assisted-by` immediately before it.

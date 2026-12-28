@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import subprocess
 import re
 import sys
 from pathlib import Path
@@ -20,6 +21,7 @@ ALLOWED_TOPICS = {
 MAX_LINE_LENGTH = 70
 SUBJECT_PATTERN = re.compile(r"^([a-z][a-z0-9_-]*) : (\S(?:.*\S)?)$")
 ASSISTED_BY_PATTERN = re.compile(r"^Assisted-by: (\S(?:.*\S)?)$")
+CHANGE_ID_PATTERN = re.compile(r"^Change-Id: I[0-9a-f]{40}$")
 
 
 def fail(message: str) -> None:
@@ -27,10 +29,36 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-message = Path(sys.argv[1]).read_text(encoding="utf-8")
-lines = [line for line in message.splitlines() if not line.startswith("#")]
+def read_message():
+    message = Path(sys.argv[1]).read_text(encoding="utf-8")
+    lines = [line for line in message.splitlines() if not line.startswith("#")]
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+def check_change_id(lines, required=False):
+    ids = [line for line in lines if re.match(r"^change-id\s*:", line, re.I)]
+    if not ids and not required:
+        return
+    if len(ids) != 1 or not CHANGE_ID_PATTERN.fullmatch(ids[0]):
+        fail("expected one Change-Id: I followed by 40 lowercase hex digits")
+    if lines[-1] != ids[0]:
+        fail("Change-Id must be the last trailer")
+    lines.pop()
+
+
+lines = read_message()
+check_change_id(lines)
+ai_identity = re.compile(
+    r"\b(ai|copilot|codex|chatgpt|openai|claude|anthropic|gemini|cursor|"
+    r"gpt|aider|devin|windsurf|codeium|amazon q|tabnine|dependabot)\b|\[bot\]",
+    re.I,
+)
 
 for number, line in enumerate(lines, start=1):
+    if re.match(r"^co-authored-by\s*:", line, re.I) and ai_identity.search(line):
+        fail("credit AI tools with Assisted-by only, never Co-authored-by")
     if len(line) > MAX_LINE_LENGTH:
         fail(
             f"line {number} is {len(line)} characters; "
@@ -51,11 +79,14 @@ if topic not in ALLOWED_TOPICS:
     allowed = ", ".join(sorted(ALLOWED_TOPICS))
     fail(f"topic '{topic}' is not allowed; choose from: {allowed}")
 
-if len(lines) < 3 or lines[1] != "" or not any(line.strip() for line in lines[2:]):
+if len(lines) < 3 or lines[1] != "" or not any(
+    line.strip() and not re.match(r"^(assisted-by|co-authored-by|signed-off-by):", line, re.I)
+    for line in lines[2:]
+):
     fail("add a blank line after the subject and a non-empty information body")
 
 assisted_by_lines = [
-    index for index, line in enumerate(lines) if line.startswith("Assisted-by")
+    index for index, line in enumerate(lines) if line.lower().startswith("assisted-by")
 ]
 if len(assisted_by_lines) > 1:
     fail("include at most one Assisted-by trailer")
@@ -68,4 +99,12 @@ if assisted_by_lines:
         line_index for line_index, line in enumerate(lines) if line.strip()
     )
     if index != last_nonempty_line:
-        fail("place the Assisted-by trailer at the end of the message")
+        fail("place Assisted-by immediately before the final Change-Id")
+
+
+# Verify the final message even when local Gerrit settings skip ID generation.
+gerrit = Path(__file__).resolve().with_name("gerrit-commit-msg")
+result = subprocess.run([gerrit, sys.argv[1]])
+if result.returncode:
+    raise SystemExit(result.returncode)
+check_change_id(read_message(), required=True)

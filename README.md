@@ -67,11 +67,12 @@ headers use Doxygen’s built-in `@author` tag for attribution.
 
 ## Commit messages
 
-Commit messages are checked by the repository's `commit-msg` hook. Enable it
-once per clone with:
+The shared `commit-msg` hook uses Python 3 to validate your message, then
+runs the bundled Gerrit hook to add a `Change-Id` or preserve it on amend.
+Enable it once per clone with
 
 ```sh
-git config core.hooksPath .githooks
+git config --local core.hooksPath .githooks
 ```
 
 Use an allowed topic (`build`, `chore`, `ci`, `docs`, `examples`, `fix`,
@@ -85,7 +86,16 @@ Explain what changed and why.
 
 Every line must be at most 70 characters and contain no trailing whitespace.
 The hook rejects unknown topics, malformed subjects, missing information, and
-lines that violate these rules. For AI-assisted changes, add a final
-`Assisted-by: <AI-name>` trailer by default. The trailer is optional and may be
-omitted or removed at the user's request; the hook validates it if present but
-does not require or detect AI assistance.
+lines that violate these rules.
+
+Reserve `Co-authored-by` for people. Credit AI tools only with
+`Assisted-by: <tool or model>` when applicable. The hook rejects common
+AI identities in co-author trailers. It cannot identify every AI alias.
+
+Leave `Change-Id` to the hook on new commits. On amend, keep the original
+`Change-Id` last. When present, `Assisted-by` goes immediately before it.
+
+```text
+Assisted-by: Codex
+Change-Id: I0123456789abcdef0123456789abcdef01234567
+```
