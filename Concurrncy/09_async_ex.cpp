@@ -4,10 +4,11 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
-#include<future>
-#include<thread>
 #include<chrono>
+#include<cstddef>
+#include<future>
+#include<iostream>
+#include<thread>
 
 bool bufferedFileLoader() {
     std::size_t byteLoaded = 0;

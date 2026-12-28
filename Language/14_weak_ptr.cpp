@@ -4,7 +4,9 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<bits/stdc++.h>
+#include<iostream>
+#include<memory>
+
 class A {
 public:
     A() {

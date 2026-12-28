@@ -4,8 +4,9 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<bits/stdc++.h>
+#include<iostream>
 #include<memory>
+#include<utility>
 
 // smart pointers adresses the problem of memory management in C++. They are a type of RAII (Resource Acquisition Is Initialization) that automatically manage the lifetime of dynamically allocated objects. Smart pointers ensure that memory is properly released when it is no longer needed, preventing memory leaks and dangling pointers.
 

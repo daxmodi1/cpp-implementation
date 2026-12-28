@@ -5,6 +5,9 @@
  */
 
 #include<iostream>
+#include<string>
+#include<utility>
+
 // std::move is used to indicate that an object t may be "moved from", i.e. allowing the efficient transfer of resources from t to another object.
 
 

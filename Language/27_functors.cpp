@@ -4,7 +4,10 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<bits/stdc++.h>
+#include<algorithm>
+#include<iostream>
+#include<iterator>
+#include<vector>
 
 struct Value{
     int result1{0};

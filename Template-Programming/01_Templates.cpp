@@ -4,7 +4,9 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
+#include<cstddef>
 #include<iostream>
+#include<typeinfo>
 
 // templates or "generics" are used to create functions and classes that can work with any data type.
 // servers as a blueprint for the compiler to generate code for any data type we want to use.

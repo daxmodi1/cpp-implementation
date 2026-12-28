@@ -4,9 +4,9 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
 #include<iomanip>
-
+#include<iostream>
+#include<typeinfo>
 
 class Single {
     public:

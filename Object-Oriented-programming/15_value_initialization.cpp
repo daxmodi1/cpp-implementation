@@ -5,6 +5,7 @@
  */
 
 #include<iostream>
+#include<string>
 
 class Entity {
     Entity() = default; // explicitly defaulted constructor, still considered user-defined  

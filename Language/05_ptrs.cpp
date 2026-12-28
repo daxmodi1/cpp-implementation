@@ -4,7 +4,7 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<bits/stdc++.h>
+#include<iostream>
 
 int main()
 {

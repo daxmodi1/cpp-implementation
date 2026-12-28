@@ -4,7 +4,7 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<bits/stdc++.h>
+#include<iostream>
 
 // What is inline function in c++?
 // -> a function that gets expanded at the position where it is called, rather than being called through the usual stack mechanism. it is done at compile time which improves runtime performance  

@@ -5,8 +5,8 @@
  */
 
 #include<iostream>
-#include<string>
 #include<numeric>
+
 // compiler generate the default constructor, destructor, and also a Copy Constructor for us, but it only does SHALLOW copy
 
 

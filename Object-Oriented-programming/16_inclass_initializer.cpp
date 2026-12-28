@@ -4,7 +4,7 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
+#include<string>
 
 struct Entity {
     std::string name;

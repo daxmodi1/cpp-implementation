@@ -4,7 +4,7 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
+#include<cstddef>
 
 // by default the template parameters are int and 10, if the user does not specify the template parameters, the compiler will use the default values
 template <typename T = int, std::size_t N = 10>

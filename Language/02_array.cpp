@@ -4,9 +4,11 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
-#include<numeric>
 #include<array>
+#include<iostream>
+#include<iterator>
+#include<numeric>
+
 int main()
 {
     int arr[25];

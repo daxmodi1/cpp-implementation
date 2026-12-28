@@ -4,9 +4,7 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include <iostream>
 #include <cstdint>  // This header is needed to use fixed-width integer types like int64_t
-#include<numeric>
 
 int main() {
     std::int64_t a  = 873494823782374823; // this specifies that 'a' is a 64-bit integer

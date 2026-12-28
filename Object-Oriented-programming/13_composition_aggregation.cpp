@@ -4,8 +4,6 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
-
 struct Point2D { 
     int x, y;
 };

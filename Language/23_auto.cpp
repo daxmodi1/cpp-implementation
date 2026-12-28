@@ -4,8 +4,6 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
-#include<iostream>
-
 int main()
 {
     // auto keyword is used to declare a variable with automatic type deduction.
