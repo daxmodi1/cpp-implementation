@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Introductory stack practice example.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>

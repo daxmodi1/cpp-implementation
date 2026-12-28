@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Generic-programming example for templates.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>

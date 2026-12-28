@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief C++ example covering the most vexing parse.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include <iostream>

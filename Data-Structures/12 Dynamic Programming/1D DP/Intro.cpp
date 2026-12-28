@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Introduces Fibonacci dynamic programming with memoization and tabulation.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 // there are 2 approches in dp:

@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Reusable Sieve of Eratosthenes prime-generation template.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<bits/stdc++.h>

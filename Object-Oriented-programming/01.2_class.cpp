@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Constructs a Student object and prints its name.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include "01_class.hpp"

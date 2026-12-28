@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief C++ language example covering interface.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #ifndef INTERFACE_HPP

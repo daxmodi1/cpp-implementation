@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Data-structure and algorithm practice example for number of dice with target sum.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<bits/stdc++.h>

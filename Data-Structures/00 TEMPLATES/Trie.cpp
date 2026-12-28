@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Reusable trie data-structure template.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<bits/stdc++.h>

@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Data-structure and algorithm practice example for graph.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 // graph is the collections of the nodes and the edges

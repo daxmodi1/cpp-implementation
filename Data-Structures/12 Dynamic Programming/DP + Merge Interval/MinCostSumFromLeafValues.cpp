@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Data-structure and algorithm practice example for min cost sum from leaf values.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<bits/stdc++.h>

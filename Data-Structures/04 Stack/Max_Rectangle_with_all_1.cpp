@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Data-structure and algorithm practice example for max rectangle with all 1.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<bits/stdc++.h>

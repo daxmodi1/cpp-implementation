@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief C++ concurrency example for cv unique lock.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>

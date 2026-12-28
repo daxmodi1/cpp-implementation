@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief C++ language example covering union.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>

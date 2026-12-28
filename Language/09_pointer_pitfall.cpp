@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief C++ language example covering pointer pitfall.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 // 1. nullptr dereference -> when we try to dereference a null pointer -> segmentation fault

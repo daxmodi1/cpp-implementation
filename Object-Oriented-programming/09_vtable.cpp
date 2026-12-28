@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Object-oriented C++ example for vtable.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 // virtual Table (vtable) -> supports dynamic dispatcp

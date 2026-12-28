@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Object-oriented C++ example for pimpl.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #ifndef PERSON_HPP

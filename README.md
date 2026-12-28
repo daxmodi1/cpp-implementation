@@ -62,8 +62,8 @@ Install Doxygen, then generate the HTML documentation from the repository root:
 doxygen Doxyfile
 ```
 
-Generated files go to `.doxygen/`, which is ignored by Git. The Doxygen
-configuration defines the custom `@owner` tag used in the C++ file headers.
+Generated files go to `.doxygen/`, which is ignored by Git. Source file
+headers use Doxygen’s built-in `@author` tag for attribution.
 
 ## Commit messages
 

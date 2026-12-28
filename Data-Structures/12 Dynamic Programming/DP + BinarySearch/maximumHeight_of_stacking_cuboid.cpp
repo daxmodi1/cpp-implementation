@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Data-structure and algorithm practice example for maximum height of stacking cuboid.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 // This question is solved by the logic of the longest increasing subsequence

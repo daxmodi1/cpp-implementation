@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Implements the Student class methods and name display.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include "01_class.hpp"

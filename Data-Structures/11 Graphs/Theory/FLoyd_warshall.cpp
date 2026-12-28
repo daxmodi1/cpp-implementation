@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Data-structure and algorithm practice example for f loyd warshall.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 // floyd warshall algorithm is used to find the shorstest distance between any two nodes of the graph

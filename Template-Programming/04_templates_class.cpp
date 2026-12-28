@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Demonstrates a class template with default parameters and a static member.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>

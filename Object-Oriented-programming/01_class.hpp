@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Declares the Student class interface and name member.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #ifndef CLASS_HPP

@@ -1,3 +1,9 @@
+# C++ file headers
+
+Use Doxygen tags in the order `@file`, `@brief`, `@author` for new C++
+source and header files. Preserve existing author credits and line endings.
+Use only known author information.
+
 # AI-assisted changes
 
 When AI assistance contributes to a change, add an `Assisted-by` trailer to the

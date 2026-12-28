@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief Generic-programming example for class template argument deduction.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>

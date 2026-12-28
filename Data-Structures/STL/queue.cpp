@@ -1,7 +1,7 @@
 /**
  * @file
- * @owner Daxil Modi (daxmodi821@gmail.com)
  * @brief C++ standard-library practice example for queue.
+ * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
 #include<iostream>
