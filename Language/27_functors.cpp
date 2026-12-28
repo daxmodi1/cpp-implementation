@@ -34,7 +34,7 @@ struct Goblin{
         return health < other.health;
     }
 
-    Goblin& operator=(const Goblin& other) = delete;
+    // Deleting copy assignment here would prevent std::sort from reordering the vector.
 };
 
 

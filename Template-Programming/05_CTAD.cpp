@@ -69,7 +69,7 @@ int main()
     std::vector v2{1, 2.5}; // Compiler cannot deduce a single type, results in compilation error
     // std::vector v3{}; //same error
 
-    Vector<int> v1 = {1,2,3};
+    Vector<int> custom = {1,2,3};
     
     return 0;
 }

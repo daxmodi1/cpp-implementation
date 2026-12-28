@@ -8,9 +8,39 @@ application.
 ## Build on Linux
 
 Install GCC (`gcc` and `g++`) or Clang (`clang` and `clang++`) with
-C++20 support and libstdc++. For Bazel tests, install
+C++20 support and libstdc++. For Bazel builds and tests, install
 [Bazelisk](https://github.com/bazelbuild/bazelisk) as `bazel` on your PATH.
 Bazelisk reads the Bazel version from `.bazelversion`.
+
+### Run an example with Bazel
+
+Use `//directory:example_name`. Drop the leading number and underscore
+and the `.cpp` extension, keeping the original spelling and capitalization.
+For example, `Language/35_most_vexing_parse.cpp` becomes
+`//Language:most_vexing_parse`.
+
+```sh
+bazel run //Language:most_vexing_parse
+bazel run //Language:interface
+bazel run //Object-Oriented-programming:class
+bazel run //Object-Oriented-programming:pimp
+bazel run --config=clang //Concurrncy:thread
+bazel run --config=gcc //Template-Programming:CTAD
+bazel test //Cpp17:removed_test
+```
+
+Bazel includes companion source files and headers automatically through
+each target's `srcs`. The two interface files share `//Language:interface`,
+and the two Student files share `//Object-Oriented-programming:class`.
+The PImpl example also accepts `//Object-Oriented-programming:Ptr_to_implementation`.
+The `Data-Structures/` folder is excluded.
+
+List runnable examples or build all declared targets with
+
+```sh
+bazel query 'kind("cc_binary rule", //...)'
+bazel build //...
+```
 
 ### Compile a standalone example
 
@@ -35,7 +65,8 @@ bazel test --config=gcc //...
 The same flags work with `bazel build`. Omitting `--config` leaves compiler
 selection to Bazel's local toolchain detection. The workspace defaults
 to C++20. Bazel only builds declared targets.
-The current test, `//Cpp17:removed`, uses C++17 and enables libstdc++
+The test `//Cpp17:removed_test` (also available as `//Cpp17:removed`)
+uses C++17 and enables libstdc++
 compatibility support to demonstrate `std::auto_ptr`, removed in C++17.
 
 ### VS Code
@@ -58,8 +89,8 @@ Clang actions. Standalone examples use C++20. Restart the language server
 if it still shows stale diagnostics.
 
 **Ctrl+Shift+B** builds the active standalone file with Clang into
-`build/`. For GCC, select **GCC: build active C++ file**. With
-`Cpp17/01_removed_test.cpp` active, both tasks run the corresponding
+`build/`. For GCC, select **GCC: build active C++ file**. Multi-file examples build through Bazel.
+With `Cpp17/01_removed_test.cpp` active, both tasks run the corresponding
 Bazel test so GoogleTest is linked. Use **Tasks: Run Test Task** for
 all Bazel tests. The C/C++ status bar selects IntelliSense independently.
 

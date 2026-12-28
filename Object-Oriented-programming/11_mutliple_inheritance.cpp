@@ -39,7 +39,9 @@ int main()
     Dog* dog = new Dog;
     Dog* golden = new Golden;
     Dog* borderCollie = new BorderCollie;
-    Dog* coltriever = new Coltriever;
+    // A direct conversion to Dog* is ambiguous. Choose the Golden base.
+    Coltriever mix;
+    Dog* coltriever = static_cast<Golden*>(&mix);
 
     dog->Bark();
     golden->Bark();

@@ -8,8 +8,8 @@
 #include<string>
 
 class Entity {
-    Entity() = default; // explicitly defaulted constructor, still considered user-defined  
-    public:    
+    public:
+        Entity() = default;
         std::string name;
         int x;
         int y;
@@ -19,7 +19,7 @@ class Entity {
 int main()
 {
     Entity e{}; // value initialization, all members are initialized to their default values
-    // but if we define the default constructor, then the members will be uninitialized because now that constructor is user defined and will be used
+    // Defaulting on the first declaration allows zero-initialization here.
     std::cout << e.name << std::endl;
     std::cout << e.x << std::endl;
     std::cout << e.y << std::endl;

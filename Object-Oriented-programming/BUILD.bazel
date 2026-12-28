@@ -1,0 +1,109 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "class",
+    srcs = [
+        "01.2_class.cpp",
+        "01_class.cpp",
+        "01_class.hpp",
+    ],
+)
+
+cc_binary(
+    name = "copy",
+    srcs = ["02_copy.cpp"],
+)
+
+cc_binary(
+    name = "operator_overload",
+    srcs = ["03_operator_overload.cpp"],
+)
+
+cc_binary(
+    name = "friend",
+    srcs = ["04_friend.cpp"],
+)
+
+cc_binary(
+    name = "explicit_ctor",
+    srcs = ["05_explicit_ctor.cpp"],
+)
+
+cc_binary(
+    name = "inheritance",
+    srcs = ["06_inheritance.cpp"],
+)
+
+cc_binary(
+    name = "constuctor_call",
+    srcs = ["07_constuctor_call.cpp"],
+)
+
+cc_binary(
+    name = "virtual",
+    srcs = ["08_virtual.cpp"],
+)
+
+cc_binary(
+    name = "vtable",
+    srcs = ["09_vtable.cpp"],
+)
+
+cc_binary(
+    name = "interface",
+    srcs = ["10_interface.cpp"],
+)
+
+cc_binary(
+    name = "mutliple_inheritance",
+    srcs = ["11_mutliple_inheritance.cpp"],
+)
+
+cc_binary(
+    name = "initializer_list",
+    srcs = ["12_initializer_list.cpp"],
+)
+
+cc_binary(
+    name = "composition_aggregation",
+    srcs = ["13_composition_aggregation.cpp"],
+)
+
+cc_binary(
+    name = "virtual_inheritance",
+    srcs = ["14_virtual_inheritance.cpp"],
+)
+
+cc_binary(
+    name = "value_initialization",
+    srcs = ["15_value_initialization.cpp"],
+)
+
+cc_binary(
+    name = "inclass_initializer",
+    srcs = ["16_inclass_initializer.cpp"],
+)
+
+cc_binary(
+    name = "class_DataLayout",
+    srcs = ["17_class_DataLayout.cpp"],
+)
+
+cc_binary(
+    name = "pimp",
+    srcs = [
+        "18_pimp.cpp",
+        "18_Ptr_to_implementation.cpp",
+        "18_pimp.hpp",
+    ],
+)
+
+alias(
+    name = "Ptr_to_implementation",
+    actual = ":pimp",
+)
+
+cc_binary(
+    name = "this",
+    srcs = ["19_this.cpp"],
+)

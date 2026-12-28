@@ -4,6 +4,7 @@
  * @author Daxil Modi (daxmodi821@gmail.com)
  */
 
+#include<iostream>
 #include<vector>
 
 class ParticleSystem {
@@ -15,6 +16,16 @@ class ParticleSystem {
     };
 
 
+    public:
+        void addParticle() { m_particles.emplace_back(); }
+        auto count() const { return m_particles.size(); }
+
     private:
         std::vector<Particle> m_particles;
 };
+
+int main() {
+    ParticleSystem system;
+    system.addParticle();
+    std::cout << "Particles: " << system.count() << '\n';
+}

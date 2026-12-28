@@ -1,8 +1,14 @@
 load("@rules_cc//cc:defs.bzl", "cc_test")
 
 cc_test(
-	name = "removed",
-	srcs = ["01_removed_test.cpp"],
-	copts = ["-std=c++17", "-D_GLIBCXX_USE_DEPRECATED=1"],
-	deps = ["@googletest//:gtest_main"],
+    name = "removed_test",
+    srcs = ["01_removed_test.cpp"],
+    copts = ["-std=c++17", "-D_GLIBCXX_USE_DEPRECATED=1"],
+    deps = ["@googletest//:gtest_main"],
+)
+
+# Keep the original test command working.
+test_suite(
+    name = "removed",
+    tests = [":removed_test"],
 )

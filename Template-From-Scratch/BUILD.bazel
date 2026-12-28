@@ -1,0 +1,11 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "vector",
+    srcs = ["01_vector.cpp"],
+)
+
+cc_binary(
+    name = "string",
+    srcs = ["02_string.cpp"],
+)

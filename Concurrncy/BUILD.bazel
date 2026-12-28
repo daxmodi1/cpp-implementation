@@ -1,0 +1,46 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "thread",
+    srcs = ["01_thread.cpp"],
+)
+
+cc_binary(
+    name = "jthread",
+    srcs = ["02_jthread.cpp"],
+)
+
+cc_binary(
+    name = "mutex",
+    srcs = ["03_mutex.cpp"],
+)
+
+cc_binary(
+    name = "lock_guard",
+    srcs = ["04_lock_guard.cpp"],
+)
+
+cc_binary(
+    name = "atomic",
+    srcs = ["05_atomic.cpp"],
+)
+
+cc_binary(
+    name = "cv_unique_lock",
+    srcs = ["07_cv_unique_lock.cpp"],
+)
+
+cc_binary(
+    name = "async",
+    srcs = ["08_async.cpp"],
+)
+
+cc_binary(
+    name = "async_ex",
+    srcs = ["09_async_ex.cpp"],
+)
+
+cc_binary(
+    name = "try_lock",
+    srcs = ["10_try_lock.cpp"],
+)

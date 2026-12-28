@@ -1,0 +1,16 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "string",
+    srcs = ["01_string.cpp"],
+)
+
+cc_binary(
+    name = "array",
+    srcs = ["02_array.cpp"],
+)
+
+cc_binary(
+    name = "iterator",
+    srcs = ["iterator.cpp"],
+)

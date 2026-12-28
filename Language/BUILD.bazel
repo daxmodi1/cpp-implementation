@@ -1,0 +1,180 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "version",
+    srcs = ["01_version.cpp"],
+)
+
+cc_binary(
+    name = "array",
+    srcs = ["02_array.cpp"],
+)
+
+cc_binary(
+    name = "address",
+    srcs = ["03_address.cpp"],
+)
+
+cc_binary(
+    name = "const",
+    srcs = ["04_const.cpp"],
+)
+
+cc_binary(
+    name = "ptrs",
+    srcs = ["05_ptrs.cpp"],
+)
+
+cc_binary(
+    name = "heap",
+    srcs = ["06_heap.cpp"],
+)
+
+cc_binary(
+    name = "sizeof",
+    srcs = ["07_sizeof.cpp"],
+)
+
+cc_binary(
+    name = "arr_in_func",
+    srcs = ["08_arr_in_func.cpp"],
+)
+
+cc_binary(
+    name = "pointer_pitfall",
+    srcs = ["09_pointer_pitfall.cpp"],
+)
+
+cc_binary(
+    name = "funtion_ptr",
+    srcs = ["10_funtion_ptr.cpp"],
+)
+
+cc_binary(
+    name = "lvalue_rvalue",
+    srcs = ["11_lvalue_rvalue.cpp"],
+)
+
+cc_binary(
+    name = "move_semantics",
+    srcs = ["12_move_semantics.cpp"],
+)
+
+cc_binary(
+    name = "smart_ptrs",
+    srcs = ["13_smart_ptrs.cpp"],
+)
+
+cc_binary(
+    name = "weak_ptr",
+    srcs = ["14_weak_ptr.cpp"],
+)
+
+cc_binary(
+    name = "interface",
+    srcs = [
+        "15.2_interface.cpp",
+        "15_interface.cpp",
+        "15_interface.hpp",
+    ],
+)
+
+cc_binary(
+    name = "RAII",
+    srcs = ["16_RAII.cpp"],
+)
+
+cc_binary(
+    name = "static",
+    srcs = ["17_static.cpp"],
+)
+
+cc_binary(
+    name = "unique_adv",
+    srcs = ["18_unique_adv.cpp"],
+)
+
+cc_binary(
+    name = "union",
+    srcs = ["19_union.cpp"],
+)
+
+cc_binary(
+    name = "variant",
+    srcs = ["20_variant.cpp"],
+)
+
+cc_binary(
+    name = "constExpr",
+    srcs = ["21_constExpr.cpp"],
+)
+
+cc_binary(
+    name = "assertion",
+    srcs = ["22_assertion.cpp"],
+)
+
+cc_binary(
+    name = "auto",
+    srcs = ["23_auto.cpp"],
+)
+
+cc_binary(
+    name = "casting",
+    srcs = ["24_casting.cpp"],
+)
+
+cc_binary(
+    name = "stat_dynamic_cast",
+    srcs = ["25_stat_dynamic_cast.cpp"],
+)
+
+cc_binary(
+    name = "nested_class",
+    srcs = ["26_nested_class.cpp"],
+)
+
+cc_binary(
+    name = "functors",
+    srcs = ["27_functors.cpp"],
+)
+
+cc_binary(
+    name = "lamda",
+    srcs = ["28_lamda.cpp"],
+)
+
+cc_binary(
+    name = "mutable",
+    srcs = ["29_mutable.cpp"],
+)
+
+cc_binary(
+    name = "lamda_this",
+    srcs = ["30_lamda_this.cpp"],
+)
+
+cc_binary(
+    name = "argHandle",
+    srcs = ["31_argHandle.cpp"],
+)
+
+cc_binary(
+    name = "using",
+    srcs = ["32_using.cpp"],
+)
+
+cc_binary(
+    name = "macros",
+    srcs = ["33_macros.cpp"],
+)
+
+cc_binary(
+    name = "inline",
+    srcs = ["34_inline.cpp"],
+)
+
+cc_binary(
+    name = "most_vexing_parse",
+    srcs = ["35_most_vexing_parse.cpp"],
+)

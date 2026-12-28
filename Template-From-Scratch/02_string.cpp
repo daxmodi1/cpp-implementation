@@ -5,10 +5,18 @@
  */
 
 #include<cstddef>
+#include<iostream>
 
 class String {
-    char* data;
-    std::size_t m_capacity;
-    std::size_t m_size;
+    char* data = nullptr;
+    std::size_t m_capacity = 0;
+    std::size_t m_size = 0;
 
+public:
+    bool empty() const { return m_size == 0; }
 };
+
+int main() {
+    String text;
+    std::cout << "Empty string: " << std::boolalpha << text.empty() << '\n';
+}

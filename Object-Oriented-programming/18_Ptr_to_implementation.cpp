@@ -16,6 +16,8 @@ class Person::pImplPerson {
         std::string m_speed;
 };
 
+Person::~Person() = default;
+
 Person::Person(std::string s) {
     pImpl = std::unique_ptr<pImplPerson>(new pImplPerson);
     pImpl->m_name = s;
