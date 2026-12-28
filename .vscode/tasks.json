@@ -2,26 +2,39 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Create build directory",
+      "label": "Bazel: refresh editor commands",
       "type": "process",
-      "command": "mkdir",
+      "command": "python3",
       "args": [
-        "-p",
-        "${workspaceFolder}/build"
+        "${workspaceFolder}/scripts/refresh_compile_commands.py"
       ],
       "problemMatcher": []
     },
     {
+      "label": "Bazel: check editor commands on startup",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/scripts/refresh_compile_commands.py",
+        "--if-stale"
+      ],
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      }
+    },
+    {
       "label": "Clang: build active C++ file",
       "type": "process",
-      "dependsOn": "Create build directory",
-      "command": "clang++",
+      "command": "python3",
       "args": [
-        "-std=c++20",
-        "-g",
-        "${file}",
-        "-o",
-        "${workspaceFolder}/build/${fileBasenameNoExtension}"
+        "${workspaceFolder}/scripts/build_active.py",
+        "clang++",
+        "${file}"
       ],
       "problemMatcher": "$gcc",
       "group": {
@@ -32,14 +45,11 @@
     {
       "label": "GCC: build active C++ file",
       "type": "process",
-      "dependsOn": "Create build directory",
-      "command": "g++",
+      "command": "python3",
       "args": [
-        "-std=c++20",
-        "-g",
-        "${file}",
-        "-o",
-        "${workspaceFolder}/build/${fileBasenameNoExtension}"
+        "${workspaceFolder}/scripts/build_active.py",
+        "g++",
+        "${file}"
       ],
       "problemMatcher": "$gcc",
       "group": "build"

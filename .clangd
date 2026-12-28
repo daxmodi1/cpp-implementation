@@ -1,2 +1,8 @@
 CompileFlags:
+  CompilationDatabase: build
+---
+# Keep standalone examples on C++20 even before generating the database.
+If:
+  PathExclude: .*_test\.cpp
+CompileFlags:
   Add: [-std=c++20]

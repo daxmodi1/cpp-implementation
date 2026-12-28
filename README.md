@@ -40,14 +40,28 @@ compatibility support to demonstrate `std::auto_ptr`, removed in C++17.
 
 ### VS Code
 
-Open the repository root. **Ctrl+Shift+B** builds the active standalone
-file with Clang into `build/`. For GCC, use **Tasks: Run Task** and choose
-**GCC: build active C++ file**. Both tasks write to the same output path.
+Open the repository root in a trusted workspace and allow automatic
+tasks when prompted. On workspace startup, VS Code checks the Clang
+compilation database once and refreshes it if missing or outdated.
+The task exits after the check. File saves, builds and tests do not
+trigger a refresh. The task requires Python 3, Git, Bazel and Clang.
 
-Use **Tasks: Run Test Task** to select a Bazel test task for either
-compiler. Running Bazel makes the GoogleTest headers available to the
-Microsoft C/C++ extension. Select **Clang** or **GCC** in the C/C++
-status bar to configure IntelliSense independently of the build tasks.
+To pick up changes without reopening the workspace, run **Bazel: refresh
+editor commands** or use the following command.
+
+```sh
+python3 scripts/refresh_compile_commands.py
+```
+
+This writes local paths to `build/compile_commands.json` using Bazel's
+Clang actions. Standalone examples use C++20. Restart the language server
+if it still shows stale diagnostics.
+
+**Ctrl+Shift+B** builds the active standalone file with Clang into
+`build/`. For GCC, select **GCC: build active C++ file**. With
+`Cpp17/01_removed_test.cpp` active, both tasks run the corresponding
+Bazel test so GoogleTest is linked. Use **Tasks: Run Test Task** for
+all Bazel tests. The C/C++ status bar selects IntelliSense independently.
 
 For code completion, choose either Microsoft C/C++ or clangd. If using
 both extensions, disable Microsoft IntelliSense in your user settings
