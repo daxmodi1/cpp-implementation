@@ -5,8 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
-
 
 template <typename T1, typename T2>
 bool equal(T1 a, T2 b)
@@ -15,8 +13,8 @@ bool equal(T1 a, T2 b)
 }
 int main()
 {
-    cout << equal<int, int>(10, 20) << endl; // false
-    cout << equal<double, double>(10.5, 10.5) << endl; // true
-    cout << equal<int, double>(10, 10.2) << endl; // false
+    std::cout << equal<int, int>(10, 20) << std::endl; // false
+    std::cout << equal<double, double>(10.5, 10.5) << std::endl; // true
+    std::cout << equal<int, double>(10, 10.2) << std::endl; // false
     return 0;
 }

@@ -5,10 +5,9 @@
  */
 
 #include<iostream>
-using namespace std;
 
 struct Entity {
-    string name;
+    std::string name;
     int x{5};
     int y{4};
     int* collection{nullptr};

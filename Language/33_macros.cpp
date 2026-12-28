@@ -6,7 +6,6 @@
 
 #include<iostream>
 #include<source_location>
-using namespace std;
 
 // macros are good for replacing comman text but we don't know the type explicitly
 #define PI 3.14
@@ -21,23 +20,23 @@ int main()
     
 
     #if DEBUG
-        cout << PI << endl;
+        std::cout << PI << std::endl;
     #else 
-        cout << "No debug" << endl;
+        std::cout << "No debug" << std::endl;
     #endif
 
     // These are the predefined macros in C++ which are used to get the information about the compilation time, date, file name and line number of the code.
-    cout << __TIME__ << endl; // prints the time of compilation
-    cout << __DATE__ << endl; // prints the date of compilation
-    cout << __FILE__ << endl; // prints the file name of compilation
-    cout << __LINE__ << endl; // prints the line number of compilation
+    std::cout << __TIME__ << std::endl; // prints the time of compilation
+    std::cout << __DATE__ << std::endl; // prints the date of compilation
+    std::cout << __FILE__ << std::endl; // prints the file name of compilation
+    std::cout << __LINE__ << std::endl; // prints the line number of compilation
 
     // new Way in c++20 to get the source location information
-    source_location loc = source_location::current();
+    std::source_location loc = std::source_location::current();
 
-    cout << loc.file_name() << endl; // prints the file name of compilation
-    cout << loc.line() << endl; // prints the line number of compilation
-    cout << loc.column() << endl; // prints the column number of compilation
-    cout << loc.function_name() << endl; // prints the function name of compilation
+    std::cout << loc.file_name() << std::endl; // prints the file name of compilation
+    std::cout << loc.line() << std::endl; // prints the line number of compilation
+    std::cout << loc.column() << std::endl; // prints the column number of compilation
+    std::cout << loc.function_name() << std::endl; // prints the function name of compilation
     return 0;
 }

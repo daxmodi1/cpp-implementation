@@ -6,30 +6,29 @@
 
 // virtual Table (vtable) -> supports dynamic dispatcp
 #include<iostream>
-using namespace std;    
 class Base {
 public:
     Base() {
-        cout << "Base constructor" << endl;
+        std::cout << "Base constructor" << std::endl;
     }
     virtual ~Base() { // Make the destructor virtual to ensure proper cleanup of derived class objects
-        cout << "Base destructor" << endl;
+        std::cout << "Base destructor" << std::endl;
     }
     virtual void memberFunc() {
-        cout << "Base: MemberFunc" << endl;
+        std::cout << "Base: MemberFunc" << std::endl;
     }
 };
 
 class Derived : public Base {
 public:
     Derived() {
-        cout << "Derived constructor" << endl;
+        std::cout << "Derived constructor" << std::endl;
     }
     ~Derived() {
-        cout << "Derived destructor" << endl;
+        std::cout << "Derived destructor" << std::endl;
     }
     void memberFunc() override { // Override the virtual function (it is optional to use 'override' keyword)
-        cout << "Derived: MemberFunc" << endl;
+        std::cout << "Derived: MemberFunc" << std::endl;
     }
 };
 

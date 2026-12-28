@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 // templates or "generics" are used to create functions and classes that can work with any data type.
 // servers as a blueprint for the compiler to generate code for any data type we want to use.
@@ -26,22 +25,22 @@ auto sum(auto a, auto b) {
 
 template <typename T1, typename T2>
 void foo(T1 a, T2 b) {
-    cout << typeid(T1).name() << " " << typeid(T2).name() << endl;
+    std::cout << typeid(T1).name() << " " << typeid(T2).name() << std::endl;
 }
 
-template <typename A, size_t N> 
+template <typename A, std::size_t N>
 void Array(A input) {
-    for(size_t i = 0; i < N; i++) {
-        cout << "hello" << endl;
+    for(std::size_t i = 0; i < N; i++) {
+        std::cout << "hello" << std::endl;
     }
 }
 int main()
 {
-    cout << square(5) << endl; // works with int
-    cout << square(5.5) << endl; // works with double
+    std::cout << square(5) << std::endl; // works with int
+    std::cout << square(5.5) << std::endl; // works with double
 
     // also tell what version we are using
-    cout << square<int>(5.5f) << endl; // explicitly specify the type
+    std::cout << square<int>(5.5f) << std::endl; // explicitly specify the type
 
     foo(5, 5.5); // T1 is int and T2 is double
     foo<int,double>(5, 5.5); // explicitly specify the types

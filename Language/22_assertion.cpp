@@ -7,7 +7,6 @@
 #include<iostream>
 #include<cassert>
 #include<type_traits>
-using namespace std;
 
 int main()  
 {

@@ -7,25 +7,23 @@
 #include<iostream>
 #include<thread>
 #include<vector>
-using namespace std;
-
 
 int main()
 {   
     auto lambda = [](int x) {
-        cout << "Hello from thread!! " << this_thread::get_id() <<  endl;
-        cout << "argument " << x << endl;
+        std::cout << "Hello from thread!! " << std::this_thread::get_id() <<  std::endl;
+        std::cout << "argument " << x << std::endl;
     };
 
-    vector<thread> t;
+    std::vector<std::thread> t;
     for(int i = 0; i < 10; i++) {
-        t.push_back(thread(lambda, 10));
+        t.push_back(std::thread(lambda, 10));
     }
     for(int i = 0; i < 10; i++) {
         t[i].join(); 
     }
      // used so that the program do not exit before t1 thread is complted 
     // to do that we use thread.join() function
-    cout << "hello from my main thread !!" << endl;
+    std::cout << "hello from my main thread !!" << std::endl;
     return 0;
 }

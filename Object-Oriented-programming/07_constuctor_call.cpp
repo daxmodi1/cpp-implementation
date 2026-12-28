@@ -5,34 +5,33 @@
  */
 
 #include<iostream>
-using namespace std;
 
 class Top {
     public:
-        Top(string s) { cout << "top constructor" << endl; } 
+        Top(std::string s) { std::cout << "top constructor" << std::endl; }
 };
 class EntityBase : public Top {
     public:
         EntityBase(): Top("args") {
-            cout << "EntityBase constuctor" <<endl;
+            std::cout << "EntityBase constuctor" <<std::endl;
         }
-        EntityBase(string name) :Top("args"), m_name(name) {
-            cout << "EntityBase-name constuctor" <<endl;
+        EntityBase(std::string name) :Top("args"), m_name(name) {
+            std::cout << "EntityBase-name constuctor" <<std::endl;
         }
         ~EntityBase() {
-            cout << "EntityBase destructor" <<endl;
+            std::cout << "EntityBase destructor" <<std::endl;
         }
     private:
-        string m_name;
+        std::string m_name;
 };
   
 class Monster : public EntityBase {
     public:
         Monster() : EntityBase("Hello")  {
-            cout << "Monstor constructor" <<endl;
+            std::cout << "Monstor constructor" <<std::endl;
         }
         ~Monster() {
-            cout << "Monstor destructor" <<endl;
+            std::cout << "Monstor destructor" <<std::endl;
         }
 };
 int main()

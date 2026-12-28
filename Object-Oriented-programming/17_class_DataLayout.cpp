@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 struct GameState {
 // there will be some padding between these variables to make sure they are aligned in memory
@@ -19,11 +18,11 @@ struct GameState {
 int main()
 {
     GameState gs;
-    cout << alignof(GameState) << endl;
+    std::cout << alignof(GameState) << std::endl;
 
-    cout << sizeof(gs.score) << endl;
-    cout << sizeof(gs.numberOfPlayers) << endl;
-    cout << sizeof(gs.checkpoint) << endl;
-    cout << sizeof(gs) << endl;
+    std::cout << sizeof(gs.score) << std::endl;
+    std::cout << sizeof(gs.numberOfPlayers) << std::endl;
+    std::cout << sizeof(gs.checkpoint) << std::endl;
+    std::cout << sizeof(gs) << std::endl;
     return 0;
 }

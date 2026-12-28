@@ -5,8 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
-
 
 class UDC {
     public:
@@ -20,7 +18,7 @@ class UDC {
 };
 
 void print_private(UDC o) {
-    cout << o.pri_var << endl;
+    std::cout << o.pri_var << std::endl;
 }
 
 int main()

@@ -8,27 +8,25 @@
 #include<thread>
 #include<vector>
 #include<mutex>
-using namespace std;
 
-
-mutex gLock;
+std::mutex gLock;
 
 
 static int val = 0;
 void shared_increment() { 
-    lock_guard<mutex> l(gLock); // implements the scope based locking system gets unlocked whenever scope is ending
+    std::lock_guard<std::mutex> l(gLock); // implements the scope based locking system gets unlocked whenever scope is ending
     val++;
 }
 
 int main()
 {   
-    vector<thread> t;
+    std::vector<std::thread> t;
     for(int i = 0; i < 100; i++) {
-        t.push_back(thread(shared_increment));
+        t.push_back(std::thread(shared_increment));
     }
     for(int i = 0; i < 100; i++) {
         t[i].join(); 
     }
-    cout << "shared value: " << val << endl;
+    std::cout << "shared value: " << val << std::endl;
     return 0;
 }

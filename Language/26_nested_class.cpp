@@ -6,7 +6,6 @@
 
 #include<iostream>
 #include<vector>
-using namespace std;
 
 class ParticleSystem {
     // nested class
@@ -18,5 +17,5 @@ class ParticleSystem {
 
 
     private:
-        vector<Particle> m_particles;
+        std::vector<Particle> m_particles;
 };

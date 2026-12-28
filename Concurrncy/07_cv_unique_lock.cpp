@@ -8,10 +8,9 @@
 #include<thread>
 #include<mutex>
 #include<condition_variable>
-using namespace std;
 
-mutex gLock;
-condition_variable gcv;
+std::mutex gLock;
+std::condition_variable gcv;
 
 int main()
 {
@@ -20,22 +19,22 @@ int main()
 
     // reporting
     // must wait on the work done by the thread
-    thread reporter([&] {
-        unique_lock<mutex> lock(gLock);
+    std::thread reporter([&] {
+        std::unique_lock<std::mutex> lock(gLock);
         if(!notified) {
             gcv.wait(lock);
         }
-        cout << "Reporter result is " << result << endl;
+        std::cout << "Reporter result is " << result << std::endl;
     });
 
     // Working
     // 
-    thread worker([&] {
-        unique_lock<mutex> lock(gLock);
+    std::thread worker([&] {
+        std::unique_lock<std::mutex> lock(gLock);
         // do the work, because we have the lock
         result = 42 + 1 + 7;
         notified = 1;
-        cout << "worrk complete" << endl;
+        std::cout << "worrk complete" << std::endl;
         gcv.notify_one();
     });
     reporter.join();

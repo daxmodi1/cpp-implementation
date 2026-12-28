@@ -6,30 +6,29 @@
 
 #include<iostream>
 #include<initializer_list>
-using namespace std;
 
 struct UDT {
     public:
         // if we use normal parenthesis or assignment initialization then constructor will be called
         UDT(int a, int b, int c) {
-            cout << "UDT constructor with 3 parameters called" << endl; 
+            std::cout << "UDT constructor with 3 parameters called" << std::endl;
         }
         // if we use curly braces then initializer list constructor will be called
-        UDT(initializer_list<int> data){
+        UDT(std::initializer_list<int> data){
             m_data = data;
-            cout << "UDT initializer list constructor called" << endl; 
+            std::cout << "UDT initializer list constructor called" << std::endl;
         }
         ~UDT() {
 
         }
         void print() {
             for (auto i : m_data) {
-                cout << i << " ";
+                std::cout << i << " ";
             }
-            cout << endl;
+            std::cout << std::endl;
         }
     private:
-        initializer_list<int> m_data;
+        std::initializer_list<int> m_data;
 };
 
 int main()

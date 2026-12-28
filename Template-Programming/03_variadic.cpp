@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 // base case for variadic function template
 template<typename T>
@@ -24,8 +23,8 @@ T Sum(T first, Args... rest) {
 // variadic arguments and variadic function template
 int main()
 {
-    cout << Sum(1,2,3,4) << endl; //any no of arguments can be passed
-    cout << Sum(1.5, 2, 3, 4.3f, 5, 6) << endl; 
+    std::cout << Sum(1,2,3,4) << std::endl; //any no of arguments can be passed
+    std::cout << Sum(1.5, 2, 3, 4.3f, 5, 6) << std::endl;
     return 0;
 }
     

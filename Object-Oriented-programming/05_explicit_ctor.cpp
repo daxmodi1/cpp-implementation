@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 class udt {
     public:
@@ -17,7 +16,7 @@ class udt {
 
 udt::udt(int i) {
     m_variable = i;
-    cout << "m_variable" << m_variable << endl; 
+    std::cout << "m_variable" << m_variable << std::endl;
 }
 
 int main()

@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 struct Entity
 {
@@ -29,12 +28,12 @@ struct Player : public Warrior, public Goblin
 int main()
 {
     Player player;
-    // cout << player.x << endl; // will give ERROR because of ambiguity as both Warrior and Goblin have x and y members inherited from Entity
-    cout << player.Warrior::x << endl; // to resolve ambiguity we need to specify which base class's member we want to access
-    cout << player.x << endl;
-    cout << player.y << endl;
-    cout << player.Warrior::power << endl; // to access power member of Warrior
-    cout << player.Goblin::power << endl;
+    // std::cout << player.x << std::endl; // will give ERROR because of ambiguity as both Warrior and Goblin have x and y members inherited from Entity
+    std::cout << player.Warrior::x << std::endl; // to resolve ambiguity we need to specify which base class's member we want to access
+    std::cout << player.x << std::endl;
+    std::cout << player.y << std::endl;
+    std::cout << player.Warrior::power << std::endl; // to access power member of Warrior
+    std::cout << player.Goblin::power << std::endl;
     // now here power cannot be resolved becuase it is getting inherited from both Warrior and Goblin, so we need to specify which base class's power member we want to access
     return 0;
 }

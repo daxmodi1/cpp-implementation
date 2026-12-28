@@ -5,10 +5,9 @@
  */
 
 #include<iostream>
-using namespace std;
 
 // by default the template parameters are int and 10, if the user does not specify the template parameters, the compiler will use the default values
-template <typename T = int, size_t N = 10>
+template <typename T = int, std::size_t N = 10>
 class Container {
     public:
         Container() {
@@ -23,7 +22,7 @@ class Container {
         T* m_data;
 };      
     
-template <typename T, size_t N> T Container<T, N>::m_variable; 
+template <typename T, std::size_t N> T Container<T, N>::m_variable;
 int main()
 {
     // in class u explicity need to tell the compiler what type of container u want to create

@@ -7,8 +7,6 @@
 #include<iostream>
 #include<vector>
 #include<algorithm>
-using namespace std;
-
 
 // lamda function syntax
 //  [captures] ( params ) specs requires(optional) { body }
@@ -16,12 +14,12 @@ using namespace std;
 // lamda functions use the functors under the hood to implement the functionality
 
 auto print = [](int n) {
-    cout << n << " ";
+    std::cout << n << " ";
 };
 
 
 int main() {
-    vector<int> v{1,2,3,4,5};
+    std::vector<int> v{1,2,3,4,5};
 
 
     int last = -1;
@@ -29,19 +27,19 @@ int main() {
     // we can also capture the state of any variable in the lamda function
     // to do that use & in the suqare brackets to capture the variable
     auto print2 = [&] (int n) {
-        cout << "last: " << last << " ";
+        std::cout << "last: " << last << " ";
         last = n;
-        cout << "curr: "<< n << " ";
-        cout << endl;
+        std::cout << "curr: "<< n << " ";
+        std::cout << std::endl;
     };
 
     // for each loop -> used to 
-    for_each(v.begin(), v.end(), [](int n) {
-        cout << n << " ";
+    std::for_each(v.begin(), v.end(), [](int n) {
+        std::cout << n << " ";
     });
-    cout << endl;
+    std::cout << std::endl;
 
-    for_each(v.begin(), v.end(), print2);
+    std::for_each(v.begin(), v.end(), print2);
     
 
 

@@ -5,10 +5,9 @@
  */
 
 #include <iostream>
-using namespace std;
 
 void foo(int arr[]) {
-    cout << "Size of arr in foo: " << sizeof(arr) << '\n';
+    std::cout << "Size of arr in foo: " << sizeof(arr) << '\n';
 }
 
 int main() {
@@ -16,7 +15,7 @@ int main() {
 
     foo(arr);
 
-    cout << "Size of arr in main: " << sizeof(arr) << '\n';
+    std::cout << "Size of arr in main: " << sizeof(arr) << '\n';
 
     return 0;
 }

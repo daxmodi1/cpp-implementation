@@ -5,8 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
-
 
 class A {
     public:
@@ -17,13 +15,13 @@ class A {
         // it will capture the current object by value instead of reference
 
         auto f = [this]() {
-            cout << "counter inside lambda" << endl;    
-            cout << counter << endl;
+            std::cout << "counter inside lambda" << std::endl;
+            std::cout << counter << std::endl;
         };
 
         f();
 
-        cout << counter << endl;
+        std::cout << counter << std::endl;
     }
 
     int counter{0};

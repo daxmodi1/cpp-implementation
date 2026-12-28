@@ -7,17 +7,15 @@
 #include<iostream>
 #include<array>
 
-using namespace std;
-
 int main() {
     
-    array<int, 5> arr = {1, 2, 3, 4, 5};
+    std::array<int, 5> arr = {1, 2, 3, 4, 5};
 
-    cout << "Elements of the array: ";
+    std::cout << "Elements of the array: ";
     for (const auto& element : arr) {
-        cout << element << " ";
+        std::cout << element << " ";
     }
-    cout << endl;
-    cout << "Size of the array: " << arr.size() << endl;
+    std::cout << std::endl;
+    std::cout << "Size of the array: " << arr.size() << std::endl;
     return 0;
 }

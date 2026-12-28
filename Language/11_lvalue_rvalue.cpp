@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 int main() {
     int a = 10;
@@ -20,11 +19,11 @@ int main() {
     const int &rref = 20; // this is allowed because rref is a const lvalue reference, it can bind to an rvalue
     
     // rvalue_refrences -> can bind to rvalues, can be used to implement move semantics
-    string s1 = "Hello";
-    string s2 = "World";   
-    string &&s3 = s1 + s2; // s1 + s2 is an rvalue, s3 is an rvalue reference to the result of s1 + s2
-    cout << is_rvalue_reference<decltype(s3)>::value << endl; // true
-    cout << is_rvalue_reference<decltype(ref)>::value << endl; // false
+    std::string s1 = "Hello";
+    std::string s2 = "World";
+    std::string &&s3 = s1 + s2; // s1 + s2 is an rvalue, s3 is an rvalue reference to the result of s1 + s2
+    std::cout << std::is_rvalue_reference<decltype(s3)>::value << std::endl; // true
+    std::cout << std::is_rvalue_reference<decltype(ref)>::value << std::endl; // false
     
     return 0;   
 }

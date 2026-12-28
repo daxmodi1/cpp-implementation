@@ -5,7 +5,6 @@
  */
 
 #include "01_class.hpp"
-using namespace std;
 
 int main() {
     Student dax;

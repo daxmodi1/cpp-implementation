@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 // i just want Irender to serve as template for OpenGL and Vulkan, so i will make it an interface by making all its methods pure virtual functions
 class Irender {
@@ -19,26 +18,26 @@ class Irender {
 class OpenGL : public Irender{
     public:
         void draw() override {
-            cout << "OpenGL draw" << endl;
+            std::cout << "OpenGL draw" << std::endl;
         }
         void update() override {
-            cout << "OpenGL update" << endl;
+            std::cout << "OpenGL update" << std::endl;
         }
         void extra() {
-            cout << "OpenGL extra" << endl;
+            std::cout << "OpenGL extra" << std::endl;
         }
 };
 
 class Vulkan : public Irender{
     public:
         void draw() override{
-            cout << "Vulkan draw" << endl;
+            std::cout << "Vulkan draw" << std::endl;
         }  
         void update() override {
-            cout << "Vulkan update" << endl;
+            std::cout << "Vulkan update" << std::endl;
         }
         void extra() {
-            cout << "Vulkan extra" << endl;
+            std::cout << "Vulkan extra" << std::endl;
         }
 };
 int main()

@@ -9,13 +9,11 @@
 #include<thread>
 #include<chrono>
 
-using namespace std;
-
 bool bufferedFileLoader() {
-    size_t byteLoaded = 0;
+    std::size_t byteLoaded = 0;
     while(byteLoaded < 20000) {
-        cout << "Thread: Loading file.. " << endl;
-        this_thread::sleep_for(chrono::milliseconds(250));
+        std::cout << "Thread: Loading file.. " << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
         byteLoaded += 1000;
     }
     return true;
@@ -23,20 +21,20 @@ bool bufferedFileLoader() {
 
 int main()
 {
-    future<bool> bgThread = async(launch::async, bufferedFileLoader);
+    std::future<bool> bgThread = std::async(std::launch::async, bufferedFileLoader);
     
-    future_status status;
+    std::future_status status;
     // our main program in the loop
     while(true){
-        cout << "Main thread is running" << endl;
+        std::cout << "Main thread is running" << std::endl;
         // artificial sleep for program
-        this_thread::sleep_for(chrono::milliseconds(50));
-        status = bgThread.wait_for(chrono::milliseconds(1));
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        status = bgThread.wait_for(std::chrono::milliseconds(1));
 
         // if our data is ready, that is, our bg thread has
         // completed 
-        if(status == future_status::ready) {
-            cout << "Our data is ready" << endl;
+        if(status == std::future_status::ready) {
+            std::cout << "Our data is ready" << std::endl;
             break;
         }
     }

@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 // static cast conversion -> it is used to convert one type to another type in compile time
 // dynamic cast conversion -> it is used to convert one type to another type in runtime -> used with references and pointers -> it is used to check the validity of the conversion at runtime
 
@@ -20,7 +19,7 @@ struct Base {
     int basedata{1};
     Base() { basedata = 11; }
     virtual void Do() {
-        cout << "Base :: Do()" << basedata << endl;
+        std::cout << "Base :: Do()" << basedata << std::endl;
     }
 };
 
@@ -28,7 +27,7 @@ struct Derived : public Base {
     int deriveddata{2};
     Derived() { deriveddata = 22; }
     void Do() override {
-        cout << "Derived :: Do()" << deriveddata << endl;
+        std::cout << "Derived :: Do()" << deriveddata << std::endl;
     }
 };
 
@@ -36,7 +35,7 @@ struct Unrelated {
     float unrelateddata{3.14f};
     Unrelated() { unrelateddata = 33.1414f; }
     virtual void Do() {
-        cout << "Unrelated :: Do()" << unrelateddata << endl;
+        std::cout << "Unrelated :: Do()" << unrelateddata << std::endl;
     }
 };
 
@@ -45,7 +44,7 @@ int main()
 
     float f {3.14f};
     int i = static_cast<int>(f); // static cast conversion
-    cout << i << endl;
+    std::cout << i << std::endl;
 
 
     Derived d;
@@ -70,11 +69,11 @@ int main()
 
     // this is not allowd to do
     if(dynamic_cast<Derived*>(p)) {
-        cout << "p can be converted to Derived*" << endl;
+        std::cout << "p can be converted to Derived*" << std::endl;
     }
 
     if(dynamic_cast<Base*>(q)) {
-        cout << "q can be converted to Base*" << endl;
+        std::cout << "q can be converted to Base*" << std::endl;
     }
 
     // this will work
@@ -89,7 +88,7 @@ int main()
     int* ptr = const_cast<int*>(&a);
 
     *ptr = 3;
-    cout << &ptr << endl;
-    cout << *ptr << endl;
+    std::cout << &ptr << std::endl;
+    std::cout << *ptr << std::endl;
     return 0;
 }      

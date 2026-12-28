@@ -22,8 +22,7 @@ void job2(){
         std::cout << "job2 is executed" << std::endl;
         g_lock.unlock();
     }else{
-        using namespace std::chrono_literals;
-        std::this_thread::sleep_for(5s);
+        std::this_thread::sleep_for(std::chrono::seconds{5});
         if(g_lock.try_lock()){
             std::cout << "job2 exected on 2nd try\n";
             g_lock.unlock();

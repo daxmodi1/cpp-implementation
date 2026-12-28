@@ -8,19 +8,17 @@
 #include<iostream>
 #include<thread>
 #include<vector>
-using namespace std;
-
 
 int main()
 {   
     auto lambda = [](int x) {
-        cout << "Hello from thread!! " << this_thread::get_id() <<  endl;
-        cout << "argument " << x << endl;
+        std::cout << "Hello from thread!! " << std::this_thread::get_id() <<  std::endl;
+        std::cout << "argument " << x << std::endl;
     };
 
-    vector<jthread> t;
+    std::vector<std::jthread> t;
     for(int i = 0; i < 10; i++) {
-        t.push_back(jthread(lambda, 10));
+        t.push_back(std::jthread(lambda, 10));
     }
     return 0;
 }

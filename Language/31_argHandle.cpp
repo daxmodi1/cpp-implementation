@@ -6,7 +6,6 @@
 
 #include<iostream>
 #include<cstdlib>
-using namespace std;
 
 // g++ main.cpp -o prog
 // executable ->g++
@@ -20,17 +19,17 @@ int main(int argc, char* argv[], char* env[]) {
 
     // eg : ./prog arg1 arg2 arg3 
     for(int i = 0; i < argc; i++) {
-        cout << "Argument " << i << ": " << argv[i] << endl;
+        std::cout << "Argument " << i << ": " << argv[i] << std::endl;
     }
 
 
     // This is a method but it is a very messy method
-    // cout << "Environment Variable address: " << env << endl;
+    // std::cout << "Environment Variable address: " << env << std::endl;
     // for(int i = 0; env[i] != nullptr; i++) {
-    //     cout << "Environment Variable " << i << ": " << env[i] << endl;
+    //     std::cout << "Environment Variable " << i << ": " << env[i] << std::endl;
     // }
 
     // cleaner way to get the enviorment variables
-    cout << getenv("PATH") << endl;
+    std::cout << std::getenv("PATH") << std::endl;
 
 }

@@ -16,7 +16,6 @@
 
 // the law of big 2:
 // -> we can leave the default destructor when we use some sort of smart pointers which destroy themselves whenever the scope ends
-using namespace std;
 
 class Vector {
     public:
@@ -30,7 +29,7 @@ class Array {
     public: 
         Array() {
             data = new int[10];
-            iota(data, data+10, 0);
+            std::iota(data, data+10, 0);
         }
 
         // copy constructor
@@ -43,9 +42,9 @@ class Array {
 
         // copy assignment operator 
         Array& operator=(const Array& copyOBJ) {
-            cout << "copy assignment operator" << endl;
+            std::cout << "copy assignment operator" << std::endl;
             if(&copyOBJ == this) {
-                cout << "same object" << endl;
+                std::cout << "same object" << std::endl;
                 return *this;
             }
             data = new int[10];
@@ -60,7 +59,7 @@ class Array {
         }     
         void printData() {
             for(int i = 0; i < 10; i++) {
-                cout << data[i] << " ";
+                std::cout << data[i] << " ";
             }
         }
         int setdata(int ind, int val) { return data[ind] = val; }
@@ -75,7 +74,7 @@ int main() {
     myvector.z = 3.0f;
 
     Vector myvector2 = myvector; 
-    cout << myvector2.x << " " << myvector2.y << " " << myvector2.z << endl;
+    std::cout << myvector2.x << " " << myvector2.y << " " << myvector2.z << std::endl;
 
     Array arr;
     Array arr2 = arr; // if we do not implement copy constructor then both ptr would point same obj
@@ -83,7 +82,7 @@ int main() {
     arr.setdata(0,100);
 
     arr.printData();
-    cout << endl;
+    std::cout << std::endl;
     arr2.printData();
 
     Array a1;

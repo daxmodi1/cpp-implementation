@@ -5,8 +5,6 @@
  */
 
 #include<bits/stdc++.h>
-using namespace std;
-
 
 // What is inline function in c++?
 // -> a function that gets expanded at the position where it is called, rather than being called through the usual stack mechanism. it is done at compile time which improves runtime performance  
@@ -37,8 +35,8 @@ class A {
 
 int main() {
 
-    cout << add(2, 3) << endl; // this will be replaced with 5 at compile time
-    cout << A::a << endl;
+    std::cout << add(2, 3) << std::endl; // this will be replaced with 5 at compile time
+    std::cout << A::a << std::endl;
 
     return 0;
 }

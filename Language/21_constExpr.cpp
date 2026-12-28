@@ -5,8 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
-
 
 constexpr int add(int a, int b)
 {
@@ -22,7 +20,7 @@ int main()
 
     // example
     int n;
-    cin >> n;
+    std::cin >> n;
     // constexpr int m = n; // runtime constant expression this will throw an error because n is not a compile time constant expression
 
     return 0;

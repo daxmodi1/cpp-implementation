@@ -5,7 +5,6 @@
  */
 
 #include<bits/stdc++.h>
-using namespace std;
 
 struct Value{
     int result1{0};
@@ -48,18 +47,18 @@ int main() {
 
     Value v;
     v(34);
-    cout << v.result1 << " ";
+    std::cout << v.result1 << " ";
     v(3.14f);
-    cout << v.result2 << endl;
+    std::cout << v.result2 << std::endl;
 
-    vector<Goblin> goblins = {Goblin(100, 3), Goblin(80, 34), Goblin(60, 34)};
+    std::vector<Goblin> goblins = {Goblin(100, 3), Goblin(80, 34), Goblin(60, 34)};
 
     // this will throw an error because the compiler doesn't know how to compare Goblin objects
     // to not have the error we would use the operator< that we defined in the Goblin struct
-    sort(begin(goblins), end(goblins), GoblinComparator());
+    std::sort(std::begin(goblins), std::end(goblins), GoblinComparator());
 
      for (const auto& goblin : goblins) {
-        cout << "Health: " << goblin.health << ", Strength: " << goblin.strength << endl;
+        std::cout << "Health: " << goblin.health << ", Strength: " << goblin.strength << std::endl;
     }
 
     // Goblin g1(3,3);

@@ -7,10 +7,9 @@
 #include <iostream>
 #include <cstdint>  // This header is needed to use fixed-width integer types like int64_t
 #include<numeric>
-using namespace std;
 
 int main() {
-    int64_t a  = 873494823782374823; // this specifies that 'a' is a 64-bit integer
+    std::int64_t a  = 873494823782374823; // this specifies that 'a' is a 64-bit integer
 
     // const -   // once we declare a variable as const, we cannot change its value later in the program
     const int b = 10; // this declares 'b' as a constant 

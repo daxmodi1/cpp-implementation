@@ -5,7 +5,6 @@
  */
 
 #include<iostream>
-using namespace std;
 
 // What is mutable -> it is a type ofthe variable that can be modified even if it is declared as const
 // only for class members and lambda functions
@@ -17,7 +16,7 @@ class Point {
 
     void print() const {
         z = this->x;
-        cout << "x: " << x << " y: " << y << endl;
+        std::cout << "x: " << x << " y: " << y << std::endl;
     }
 
     // this helps us to modify the variable z even if the function is const

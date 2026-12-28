@@ -5,23 +5,22 @@
  */
 
 #include<iostream>
-using namespace std;
 
 struct Dog {
     virtual void Bark() {
-        cout << "Dog Bark!" << endl;
+        std::cout << "Dog Bark!" << std::endl;
     }
 };
 
 struct Golden : public Dog {
     virtual void Bark() override {
-        cout << "Golden Bark!" << endl;
+        std::cout << "Golden Bark!" << std::endl;
     }
 };
 
 struct BorderCollie : public Dog {
     virtual void Bark() override {
-        cout << "BorderCollie Bark!" << endl;
+        std::cout << "BorderCollie Bark!" << std::endl;
     }
 };
 
@@ -29,7 +28,7 @@ struct BorderCollie : public Dog {
 // ex. a Coltriever is a mix of Golden and BorderCollie, so it can inherit from both of them  
 struct Coltriever : public Golden, BorderCollie {
     void Bark() override {
-        cout << "Coltriever Bark!" << endl;
+        std::cout << "Coltriever Bark!" << std::endl;
     }
 };
 

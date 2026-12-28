@@ -6,12 +6,11 @@
 
 #include<iostream>
 #include "18_pimp.hpp"
-using namespace std;
 
 int main()
 {
     Person person("Alice");
-    cout << person.get_attribute() << endl;
+    std::cout << person.get_attribute() << std::endl;
     return 0;
 }
     
